@@ -123,6 +123,15 @@
     {{ with partialCached "func/GetTaxonomyData" $args $args }}
       {{ $s.SetInMap "data" "program" . }}
     {{ end }}
+  {{/* Type is HPC if... */}}
+  {{ else if in $tags "HPCC" }}
+    {{ $args := dict
+      "key" "hpcc"
+      "taxonomy" "program"
+    }}
+    {{ with partialCached "func/GetTaxonomyData" $args $args }}
+      {{ $s.SetInMap "data" "program" . }}
+    {{ end }}
   {{/* Type is The Carpentries if... */}}
   {{ else if in $tags "Circuits" }}
     {{ $args := dict
